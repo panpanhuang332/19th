@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b2a">
+<title>第十九屆國際貿易大會考 互動練習</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#0d1b2a;
+  color:#e8e4d8;
+  font-family:"Microsoft JhengHei","PingFang TC","蘋方-繁","Noto Sans TC",Helvetica,Arial,sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+/* ============ Header ============ */
+header{
+  background:#112240;
+  border-bottom:2px solid #c9a84c;
+  padding:18px 32px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+}
+.hdr{
+  max-width:1000px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.hdr-l{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 280px}
+h1{font-size:1.2rem;color:#e8c76a;line-height:1.4;font-weight:700}
+h1 small{
+  display:block;
+  font-size:.78rem;
+  color:#7a90aa;
+  font-weight:400;
+  margin-top:2px;
+  letter-spacing:.5px;
+}
+.prog-wrap{min-width:200px;max-width:340px;flex:1 1 200px}
+.prog-lbl{
+  display:flex;
+  justify-content:space-between;
+  font-size:.78rem;
+  color:#7a90aa;
+  margin-bottom:5px;
+  align-items:center;
+}
+.prog-lbl strong{color:#e8c76a;font-weight:700}
+.prog-lbl .acc{color:#c9a84c;font-size:.72rem}
+.prog-bar{
+  height:8px;
+  background:rgba(255,255,255,.08);
+  border-radius:6px;
+  overflow:hidden;
+  border:1px solid rgba(201,168,76,.15);
+}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,#c9a84c,#e8c76a);
+  border-radius:6px;
+  transition:width .4s ease;
+  width:0%;
+  box-shadow:0 0 10px rgba(232,199,106,.4);
+}
+.reset-btn{
+  background:none;
+  border:1px solid rgba(201,168,76,.3);
+  color:#7a90aa;
+  padding:5px 10px;
+  font-size:.72rem;
+  border-radius:6px;
+  cursor:pointer;
+  font-family:inherit;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.reset-btn:hover{
+  border-color:#c9a84c;
+  color:#e8c76a;
+  background:rgba(201,168,76,.08);
+}
+
+/* ============ Tabs ============ */
+nav.tabs{
+  background:#0f1e33;
+  border-bottom:1px solid rgba(201,168,76,.2);
+  padding:0 24px;
+  display:flex;
+  gap:2px;
+  overflow-x:auto;
+  position:sticky;
+  top:0;
+  z-index:99;
+  scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:12px 16px;
+  background:none;
+  border:none;
+  border-bottom:3px solid transparent;
+  color:#7a90aa;
+  font-size:.85rem;
+  cursor:pointer;
+  white-space:nowrap;
+  font-family:inherit;
+  font-weight:600;
+  letter-spacing:.3px;
+  transition:color .2s;
+}
+.tab:hover{color:#e8c76a}
+.tab.on{color:#c9a84c;border-bottom-color:#c9a84c}
+.tab em{
+  background:rgba(201,168,76,.15);
+  color:#e8c76a;
+  border-radius:8px;
+  font-size:.7rem;
+  font-style:normal;
+  padding:1px 6px;
+  margin-left:4px;
+  font-variant-numeric:tabular-nums;
+}
+
+main{max-width:900px;margin:0 auto;padding:28px 16px 80px}
+.sec-page{display:none}
+.sec-page.on{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ Section header ============ */
+.sec-head{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(201,168,76,.22);
+  border-radius:12px;
+  padding:18px 22px;
+  margin-bottom:22px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.sec-head .ico{font-size:28px;flex-shrink:0}
+.sec-head h2{font-size:1.05rem;color:#e8c76a;font-weight:700;line-height:1.3}
+.sec-head p{font-size:.82rem;color:#7a90aa;margin-top:4px;line-height:1.55}
+
+/* ============ LC panel ============ */
+.lc-wrap{
+  background:rgba(10,20,38,.85);
+  border:1px solid #c9a84c;
+  border-radius:14px;
+  margin-bottom:24px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.lc-hdr{
+  background:linear-gradient(180deg, #1a3457, #142943);
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  user-select:none;
+  transition:background .2s;
+}
+.lc-hdr:hover{background:linear-gradient(180deg, #1f3d65, #16304d)}
+.lc-icon{font-size:1.05rem}
+.lc-hdr h3{font-size:.92rem;color:#e8c76a;flex:1;font-weight:700;letter-spacing:.3px}
+.lc-arr{color:#c9a84c;transition:transform .3s;font-size:.85rem}
+.lc-body{display:none;padding:20px 22px;border-top:1px solid rgba(201,168,76,.15)}
+.lc-body.on{display:block;animation:fadeIn .25s ease}
+.lc-tbl{
+  display:grid;
+  grid-template-columns:140px 1fr;
+  gap:5px 16px;
+  font-size:.82rem;
+  line-height:1.75;
+}
+.lf{color:#c9a84c;font-weight:600}
+.lv{color:#e8e4d8;word-break:break-word}
+.lsep{
+  grid-column:1/-1;
+  border-top:1px solid rgba(201,168,76,.18);
+  margin:10px 0 6px;
+}
+.ltitle{
+  grid-column:1/-1;
+  color:#e8c76a;
+  font-weight:700;
+  font-size:.88rem;
+  margin-top:6px;
+  letter-spacing:.5px;
+}
+
+/* ============ Question card ============ */
+.qcard{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(201,168,76,.18);
+  border-radius:14px;
+  margin-bottom:18px;
+  overflow:hidden;
+  transition:border-color .25s;
+  scroll-margin-top:80px;
+}
+.qcard.ok{border-color:rgba(46,204,113,.45)}
+.qcard.ng{border-color:rgba(231,76,60,.45)}
+.qhdr{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:18px 22px 14px;
+}
+.qnum{
+  background:linear-gradient(135deg,#c9a84c,#e8c76a);
+  color:#0d1b2a;
+  font-weight:800;
+  font-size:.8rem;
+  min-width:36px;
+  height:36px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-top:1px;
+  box-shadow:0 2px 6px rgba(201,168,76,.3);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.3px;
+}
+.q-body{flex:1;min-width:0}
+.qcat{
+  display:inline-block;
+  font-size:.7rem;
+  color:#c9a84c;
+  background:rgba(201,168,76,.1);
+  border:1px solid rgba(201,168,76,.25);
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+  letter-spacing:.3px;
+  font-weight:600;
+}
+.qtxt{
+  font-size:.95rem;
+  line-height:1.8;
+  color:#f0ede4;
+  word-break:break-word;
+}
+
+/* ============ Options ============ */
+.qopts{
+  padding:0 22px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.opt-btn{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  padding:11px 15px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.08);
+  cursor:pointer;
+  background:rgba(255,255,255,.025);
+  text-align:left;
+  width:100%;
+  font-family:inherit;
+  font-size:.9rem;
+  color:#e8e4d8;
+  line-height:1.7;
+  transition:all .18s;
+}
+.opt-btn:hover:not(:disabled){
+  background:rgba(201,168,76,.1);
+  border-color:rgba(201,168,76,.4);
+  transform:translateX(2px);
+}
+.opt-btn:active:not(:disabled){transform:translateX(0)}
+.opt-btn:disabled{cursor:default}
+.opt-btn .k{
+  min-width:26px;
+  height:26px;
+  border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.75rem;
+  font-weight:700;
+  flex-shrink:0;
+  transition:all .2s;
+}
+.opt-text{flex:1;word-break:break-word}
+.opt-btn.sel-ok{background:rgba(46,204,113,.14);border-color:rgba(46,204,113,.5)}
+.opt-btn.sel-ok .k{background:#2ecc71;border-color:#2ecc71;color:#fff}
+.opt-btn.sel-ng{background:rgba(231,76,60,.14);border-color:rgba(231,76,60,.5)}
+.opt-btn.sel-ng .k{background:#e74c3c;border-color:#e74c3c;color:#fff}
+.opt-btn.show-ok{background:rgba(46,204,113,.06);border-color:rgba(46,204,113,.35)}
+.opt-btn.show-ok .k{border-color:#2ecc71;color:#2ecc71}
+
+/* ============ Answer / Explain ============ */
+.ans-box{
+  display:none;
+  margin:0 18px 18px;
+  border:1px solid rgba(201,168,76,.28);
+  border-radius:11px;
+  overflow:hidden;
+  animation:sd .3s ease;
+}
+@keyframes sd{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.ans-box.on{display:block}
+.verdict{
+  padding:12px 18px;
+  font-weight:700;
+  font-size:.93rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  letter-spacing:.3px;
+}
+.verdict.ok{background:rgba(46,204,113,.18);color:#2ecc71}
+.verdict.ng{background:rgba(231,76,60,.18);color:#e74c3c}
+.verdict .vd-ico{font-size:1.05rem}
+.verdict strong{color:inherit;font-weight:800}
+
+.explain{
+  background:rgba(0,0,0,.18);
+  padding:16px 18px;
+  border-top:1px solid rgba(201,168,76,.18);
+}
+.elbl{
+  font-size:.72rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:#c9a84c;
+  margin-bottom:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.ebox{
+  margin-bottom:13px;
+  background:rgba(255,255,255,.025);
+  border-left:3px solid #c9a84c;
+  border-radius:0 8px 8px 0;
+  padding:10px 14px;
+}
+.ebox:last-child{margin-bottom:0}
+.ebox-lbl{
+  font-size:.72rem;
+  font-weight:700;
+  color:#e8c76a;
+  letter-spacing:.4px;
+  margin-bottom:6px;
+}
+.ebox p{
+  font-size:.88rem;
+  line-height:1.8;
+  color:#e8e4d8;
+  word-break:break-word;
+}
+.ebox strong{color:#e8c76a}
+
+.choice-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.choice-item{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:8px 12px;
+  background:rgba(0,0,0,.2);
+  border-radius:7px;
+  font-size:.85rem;
+  line-height:1.65;
+  color:#d8d4c8;
+}
+.choice-item.right{
+  background:rgba(46,204,113,.1);
+  border-left:2px solid #2ecc71;
+}
+.choice-k{
+  min-width:22px;
+  height:22px;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+  color:#c9a84c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.72rem;
+  font-weight:700;
+  flex-shrink:0;
+  margin-top:1px;
+}
+.choice-item.right .choice-k{background:#2ecc71;color:#fff}
+
+.formula{
+  background:rgba(0,0,0,.35);
+  border-left:3px solid #c9a84c;
+  border-radius:0 7px 7px 0;
+  padding:11px 14px;
+  margin-top:6px;
+  font-size:.82rem;
+  line-height:1.95;
+  color:#f5e4a8;
+  font-family:"SF Mono","Consolas","Microsoft JhengHei",monospace;
+  white-space:pre-wrap;
+  word-break:break-word;
+  overflow-x:auto;
+}
+
+/* ============ RWD ============ */
+@media(max-width:700px){
+  header{padding:14px 16px}
+  .hdr-l{gap:10px}
+  h1{font-size:1rem}
+  h1 small{font-size:.72rem}
+  nav.tabs{padding:0 12px}
+  .tab{padding:11px 12px;font-size:.78rem}
+  main{padding:18px 12px 60px}
+  .sec-head{padding:14px 16px;border-radius:10px;margin-bottom:18px}
+  .sec-head .ico{font-size:24px}
+  .sec-head h2{font-size:.95rem}
+  .sec-head p{font-size:.76rem}
+  .qhdr{padding:14px 16px 12px;gap:11px}
+  .qnum{min-width:32px;height:32px;font-size:.75rem;border-radius:9px}
+  .qtxt{font-size:.9rem;line-height:1.75}
+  .qopts{padding:0 16px 16px;gap:7px}
+  .opt-btn{padding:10px 12px;font-size:.86rem;gap:9px}
+  .opt-btn .k{min-width:24px;height:24px;font-size:.7rem}
+  .ans-box{margin:0 12px 14px}
+  .verdict{padding:11px 14px;font-size:.88rem}
+  .explain{padding:14px 14px}
+  .ebox{padding:9px 12px}
+  .ebox p{font-size:.84rem}
+  .choice-item{font-size:.82rem;padding:7px 10px}
+  .lc-hdr{padding:12px 14px}
+  .lc-hdr h3{font-size:.85rem}
+  .lc-body{padding:14px}
+  .lc-tbl{grid-template-columns:100px 1fr;gap:4px 10px;font-size:.78rem}
+  .formula{font-size:.76rem;padding:10px 12px}
+}
+@media(max-width:400px){
+  .lc-tbl{grid-template-columns:1fr;gap:1px}
+  .lf{color:#c9a84c;font-size:.74rem;margin-top:6px}
+  .lv{color:#e8e4d8;margin-bottom:4px}
+  .prog-wrap{order:3;flex-basis:100%;max-width:none}
+}
+
+/* ============ A11y ============ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+.opt-btn:focus-visible{outline:2px solid #c9a84c;outline-offset:2px}
+.tab:focus-visible{outline:2px solid #c9a84c;outline-offset:-2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="hdr-l">
+      <h1>🌐 第十九屆國際貿易大會考
+        <small>互動練習系統 · 100 題全解析</small>
+      </h1>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-lbl">
+        <span>作答進度</span>
+        <span><strong id="pt">0 / 100</strong> <span class="acc" id="pAcc"></span></span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="pb"></div></div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">重置紀錄</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" onclick="goSec(0,this)">Q1–20 <em id="s0">0/20</em></button>
+  <button class="tab" onclick="goSec(1,this)">Q21–40 <em id="s1">0/20</em></button>
+  <button class="tab" onclick="goSec(2,this)">Q41–60 <em id="s2">0/20</em></button>
+  <button class="tab" onclick="goSec(3,this)">Q61–80 <em id="s3">0/20</em></button>
+  <button class="tab" onclick="goSec(4,this)">Q81–100 <em id="s4">0/20</em></button>
+</nav>
+
+<main id="main"></main>
+
+<script>
+// ─── 題庫資料 (完整保留原版，未修改任何題目、選項、答案、解析) ───
+const questions = [{"id": 1, "category": "跨境電商與貿易機構", "question": "下列何者非跨境電商第三方支付的主要優點？", "options": {"A": "方便、快速", "B": "提供交易擔保", "C": "提供融資管道", "D": "減少買賣紛爭"}, "answer": "C", "explanation": {"point": "辨識跨境電商、第三方支付與貿易支援機構的功能。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「跨境電商與貿易機構」觀念排除選項。", "choices": {"A": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。", "B": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。", "C": "正確。辨識跨境電商、第三方支付與貿易支援機構的功能。", "D": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 2, "category": "跨境電商與貿易機構", "question": "關於民間支援及服務性貿易相關行業及機構，下列敘述何者有誤？", "options": {"A": "customs broker 協助進出口簽證及報關", "B": "chamber of commerce 可簽發原產地證明書", "C": "surveyor 提供進出口貨物品質、數量或包裝上的公證", "D": "forwarder 自己擁有船舶或飛機，提供國際運送服務"}, "answer": "D", "explanation": {"point": "辨識跨境電商、第三方支付與貿易支援機構的功能。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「跨境電商與貿易機構」觀念排除選項。", "choices": {"A": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。", "B": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。", "C": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。", "D": "正確。辨識跨境電商、第三方支付與貿易支援機構的功能。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 3, "category": "Incoterms 2020 與交貨條件", "question": "關於Incoterms 2020 的貿易條件，下列敘述何者有誤？", "options": {"A": "FAS 與FOB 條件僅適用於海運或內陸水運", "B": "若進口商可以爭取到低於市場水準的運費，則宜以CFR 或CIF 條件進口貨物", "C": "DPU 條件適用於海運、空運、陸運或複合運輸", "D": "若進口商無法自行或派人辦理出口通關手續，則不宜以EXW 條件購入貨物"}, "answer": "B", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 4, "category": "Incoterms 2020 與交貨條件", "question": "依據Incoterms 2020 規則，關於風險負擔，下列敘述何者正確？", "options": {"A": "在DPU Taichung CY 時，賣方負擔貨物至Taichung CY 卸下之費用及風險", "B": "在FAS Amsterdam 時，賣方負擔貨物裝載至Amsterdam 船上之費用及風險", "C": "在DAP Sydney 時，賣方負擔貨物至Sydney 卸下之費用及風險", "D": "在EXW Kaohsiung 時 ，賣方負擔貨物於Kaohsiung 裝載至收貨的運送工具上之 費用及風險"}, "answer": "A", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 5, "category": "Incoterms 2020 與交貨條件", "question": "關於Incoterms 2020 所解釋的CPT 條件的 ”C” 和CFR 條件的 ”C”，兩者有何不同？", "options": {"A": "前者指「成本」(cost) ; 後者指「運費」(carriage)", "B": "前者指「運費」(carriage) ; 後者指「運送人」(carrier)", "C": "前者指「運費」(carriage) ; 後者指「成本」(cost)", "D": "前者指「運送人」(carrier) ; 後者指「運費」(carriage)"}, "answer": "C", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 6, "category": "Incoterms 2020 與交貨條件", "question": "關於我國出口流程，下列敘述何者較不適當？", "options": {"A": "以CIF 條件出口者，都必須申請出口檢驗", "B": "大多數廠商都委託報關行辦理出口報關", "C": "大多數的商品都可免辦簽證出口", "D": "採海運者，貨物裝運出口後，出口商即可向船公司領取提單(Bill of Lading)"}, "answer": "A", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 7, "category": "Incoterms 2020 與交貨條件", "question": "以信用狀付款時，關於FOB 條件下之貿易流程: ①進口報關 ②以B/L 換取D/O ③進口贖單 ④繳納關稅 ⑤支付運費，下列順序何者正確？", "options": {"A": "③②①⑤④", "B": "③⑤②①④", "C": "⑤③①④②", "D": "③⑤④①②"}, "answer": "B", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 8, "category": "進出口流程與報關", "question": "非廠商輸出未列入限制輸出貨品表之貨品，離岸價在二萬美元以下或其等值者， 應如何辦理出口簽證？", "options": {"A": "免辦", "B": "須向國貿署辦理", "C": "須向指定商會辦理", "D": "須向外匯指定銀行辦理"}, "answer": "A", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "正確。掌握進出口簽證、通關流程、報關與制度規定。", "B": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "C": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "D": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 9, "category": "進出口流程與報關", "question": "關於我國進出口通關流程，下列敘述何者較為適當？", "options": {"A": "每批進出口報關的貨物皆須辦理貨物查驗手續", "B": "郵寄包裹出口，不需辦理出口報關", "C": "進出口貨物多係以自動化連線方式報關，報關人可隨時透過網路查詢貨物通關狀況", "D": "貨物若以整櫃(CY)方式裝運出口，海關查驗人員必須親至出口廠商工廠或倉庫 進行貨物查驗工作"}, "answer": "C", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "B": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "C": "正確。掌握進出口簽證、通關流程、報關與制度規定。", "D": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 10, "category": "跨境電商與貿易機構", "question": "下列跨境電商平台何者純屬B2B 模式？", "options": {"A": "Alibaba.com", "B": "Amazon.com", "C": "Taobao.com", "D": "eBay.com"}, "answer": "A", "explanation": {"point": "辨識跨境電商、第三方支付與貿易支援機構的功能。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「跨境電商與貿易機構」觀念排除選項。", "choices": {"A": "正確。辨識跨境電商、第三方支付與貿易支援機構的功能。", "B": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。", "C": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。", "D": "錯誤。辨識跨境電商、第三方支付與貿易支援機構的功能。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 11, "category": "進出口流程與報關", "question": "關於平行輸入商品，下列敘述何者有誤？", "options": {"A": "俗稱「水貨」", "B": "係由未取得國外原廠授權的貿易商所進口", "C": "在我國原則上並未違反商標法", "D": "並未按正常程序辦理進口報關"}, "answer": "D", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "B": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "C": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "D": "正確。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 12, "category": "進出口流程與報關", "question": "關於經濟部的組織改造，下列敘述何者有誤？", "options": {"A": "原標準檢驗局改制為標準檢驗署", "B": "原國際貿易局改制為國際貿易署", "C": "原工業局改制為產業發展署", "D": "原商業司改制為商業發展署"}, "answer": "A", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "正確。掌握進出口簽證、通關流程、報關與制度規定。", "B": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "C": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "D": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 13, "category": "Incoterms 2020 與交貨條件", "question": "下列何種情況比較不適合以EXW 條件交易？", "options": {"A": "以快遞寄送少量樣品", "B": "買方在出口國有子公司", "C": "國內交易", "D": "買方不熟出口國通關規則"}, "answer": "D", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 14, "category": "Incoterms 2020 與交貨條件", "question": "在CIF 條件下，關於賣方的交貨流程，下列順序何者最適宜？ ①貨物送貨櫃場②洽購保險③洽定艙位④發出裝船通知⑤完成報關裝船 ⑥領取提單", "options": {"A": "①②③⑤④⑥", "B": "③②①⑤⑥④", "C": "③①②④⑥⑤", "D": "③①⑤⑥②④"}, "answer": "B", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 15, "category": "信用狀與付款方式", "question": "關於Usance L/C 交易程序，買方何時從開狀銀行領回貨運單據？", "options": {"A": "銀行承兌匯票時", "B": "銀行付清匯票款項時", "C": "買方付清信用狀款項時", "D": "買方出具信託收據給開狀銀行時"}, "answer": "D", "explanation": {"point": "理解信用狀當事人、日期、押匯、贖單與付款風險。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「信用狀與付款方式」觀念排除選項。", "choices": {"A": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "B": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "C": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "D": "正確。理解信用狀當事人、日期、押匯、贖單與付款風險。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 16, "category": "貿易契約與報價", "question": "國際貿易如憑買方提供的樣品交易，通常較易發生糾紛，因此謹慎的賣方往往會 根據買方來樣，製作樣品請買方確認。這種仿照對方樣品而提出的樣品稱為", "options": {"A": "counter sample", "B": "buyer's sample", "C": "seller's sample", "D": "duplicate sample"}, "answer": "A", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 17, "category": "Incoterms 2020 與交貨條件", "question": "某廠商以 CIF 條件出口 100 袋精製糖粉，每袋標示 G.W. 51 KGS 及 N.W. 50 KGS， 則下列敘述何者正確？", "options": {"A": "併櫃裝運時，以5,000 KGS 計算重量噸運費", "B": "運送途中貨物重量減少的風險由買方承擔", "C": "所出售精製糖粉的交易量為 5,100 KGS", "D": "若契約之數量條件為\"Quantity: about 5,000 KGS\"，則賣方所交付之數量不符合 契約規定"}, "answer": "B", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 18, "category": "貿易契約與報價", "question": "倘L/C 所載出口貨物分別為STEEL 20,000 METRIC TONS (M/T)及GRAPE JUICE IN 20,000 CARTONS (CTNS)，而未規定數量不得增減，則依UCP600 規定，商業發票 上所記載之貨物數量，下列何者銀行將予接受？", "options": {"A": "21,000 M/T; 21,000 CTNS", "B": "22,000 M/T; 22,000 CTNS", "C": "21,000 M/T; 20,000 CTNS", "D": "22,000 M/T; 20,000 CTNS"}, "answer": "C", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 19, "category": "貿易契約與報價", "question": "如契約中約定Unit price: EUR10.00/set FOBC5 Keelung; Exchange risks, if any, for buyer➢s account，則下列敘述何者有誤？", "options": {"A": "賣方不得因匯率變動調整價格", "B": "交貨地點為基隆港", "C": "交易貨幣為歐元", "D": "報價中包含5%的佣金"}, "answer": "A", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 20, "category": "貿易契約與報價", "question": "若契約規定「Payment: 30% of the contract value shall be paid in advance by T/T and 70% by confirmed irrevocable sight L/C.」，則下列敘述何者有誤？", "options": {"A": "契約金額的30%需以電匯的方式預付", "B": "這是一個包含CIA 與L/C 的付款條件", "C": "契約金額的70%由買方以經保兌、不可撤銷的即期信用狀支付", "D": "契約金額的30%需以電匯方式於貨到後付款"}, "answer": "D", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 21, "category": "Incoterms 2020 與交貨條件", "question": "關於國際貿易之交貨條件，下列敘述何者較不適當？", "options": {"A": "契約中若未禁止轉運，一般視為賣方可以辦理轉運", "B": "信用狀上的最後裝船日如遇假日，不可順延至次一銀行營業日", "C": "以CIF New York 條件成交的契約，表示交貨地點為New York", "D": "契約中如約定\"Partial shipments prohibited\"表示不允許分批交貨"}, "answer": "C", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 22, "category": "貿易契約與報價", "question": "關於裝運標誌，下列敘述何者正確？", "options": {"A": "C/NO. 1-100 表示整批貨物共計100 箱，本件為第1 箱", "B": "Chicago Via Seattle 表示貨物是經由Seattle 運往Chicago", "C": "主標誌多為賣方公司名稱英文縮寫", "D": "僅出現於貨物內包裝上"}, "answer": "B", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 23, "category": "Incoterms 2020 與交貨條件", "question": "在CIF 條件下，下列敘述何者較為適當？", "options": {"A": "由進口商在進口地投保，進口商在進口地索賠", "B": "由進口商在進口地投保，出口商在出口地索賠", "C": "由出口商在出口地投保，出口商在出口地索賠", "D": "由出口商在出口地投保，進口商在進口地索賠"}, "answer": "D", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 24, "category": "貿易契約與報價", "question": "關於裝運時間的解釋，下列何者正確？", "options": {"A": "Shipment: by April 12, 2023，則應於2023 年4 月12 日當日裝運", "B": "Shipment: in the middle of May, 2023，則應於2023 年5 月16 日當日裝運", "C": "Shipment: before March 27, 2023，則應於2023 年3 月27 日前裝運", "D": "Shipment: during the first half of February, 2023，則應於2023 年2 月1 日至14 日間裝運"}, "answer": "C", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 25, "category": "Incoterms 2020 與交貨條件", "question": "台灣廠商以CIF 條件出口貨物至歐洲。該廠商於新竹工廠完成備貨後，將貨物運 至汐止貨櫃場，通關放行後，再運至基隆港裝船出口。貨物運抵目的港鹿特丹， 進口商提貨後，發現部分貨物品質不符契約約定。請問確定本件交易貨物品質的 地點為何？", "options": {"A": "新竹工廠", "B": "汐止貨櫃場", "C": "基隆港", "D": "鹿特丹港"}, "answer": "C", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 26, "category": "Incoterms 2020 與交貨條件", "question": "台灣出口商對外簽訂貿易契約時，下列價格條件何者較為適當？", "options": {"A": "$15.36 per piece FOB Keelung", "B": "EUR20.00/set CIF&C", "C": "JPY32,000 per M/T DAT Tokyo Incoterms 2020", "D": "USD25.00/yard CFR Bangkok Port Incoterms 2020"}, "answer": "D", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 27, "category": "貿易契約與報價", "question": "買方以信用狀付款時，下列約定何者對賣方較有保障？ ①指定開狀銀行的信評等級 ②規定信用狀的開發時間 ③指定開發可撤銷信 用狀 ④信用狀勿經銀行通知", "options": {"A": "①②", "B": "①④", "C": "②④", "D": "②③"}, "answer": "A", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 28, "category": "貿易契約與報價", "question": "貿易契約中若約定 \"Shipment within 30 days after receipt of payment by T/T\"，則 下列敘述何者正確？", "options": {"A": "為避免日後糾紛，最好同時約定貨款匯付期限", "B": "賣方應於收到買方的交貨通知後30 天內交貨", "C": "限定僅能以海運方式運輸", "D": "若賣方遲延交貨超過30 天，則買方可拒絕付款"}, "answer": "A", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 29, "category": "貿易契約與報價", "question": "下列何者非約定裝運標誌(shipping mark)的目的？", "options": {"A": "避免運輸過程裝卸錯誤", "B": "便於海關核定關稅", "C": "提醒運輸相關人員注意安全", "D": "便於識別貨物"}, "answer": "B", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 30, "category": "Incoterms 2020 與交貨條件", "question": "買賣雙方以Incoterms 2020 的CFR 條件交易，契約規定\"marine cargo insurance to be covered by the buyer\"，但未提及保險金額與範圍，則下列敘述何者正確？", "options": {"A": "買方可自行決定是否投保", "B": "賣方至少應投保ICC(C)", "C": "賣方投保金額至少應為貨價加10%", "D": "買方若未投保，對於貨物在海運途中的毀損或滅失，必須賠償賣方"}, "answer": "A", "explanation": {"point": "判斷交貨地點、費用負擔、風險移轉與保險責任。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「Incoterms 2020 與交貨條件」觀念排除選項。", "choices": {"A": "正確。判斷交貨地點、費用負擔、風險移轉與保險責任。", "B": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "C": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。", "D": "錯誤。判斷交貨地點、費用負擔、風險移轉與保險責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 31, "category": "貿易契約與報價", "question": "一般而言，下列何者較不被認定為成立契約的基本要素？", "options": {"A": "合意", "B": "書面", "C": "行為能力", "D": "契約合法性"}, "answer": "B", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 32, "category": "貿易契約與報價", "question": "賣方發出穩固報價單(firm offer)後，如發現內容有誤，其正確補救方式為何？", "options": {"A": "先打電話給買方窗口告知此一狀況後，立即用網路寄出更正報價單", "B": "可以不管，因為買方可能不會在有效期限內「接受」", "C": "為維持信用，將錯就錯，自行吸收可能虧損金額", "D": "立即用快遞寄出更正報價單"}, "answer": "A", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 33, "category": "貿易契約與報價", "question": "下列何種情形不能使契約有效成立？", "options": {"A": "對原報價為還價", "B": "以行為表示接受", "C": "對報價為有效接受", "D": "報價人對逾期的接受表示同意"}, "answer": "A", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 34, "category": "貿易契約與報價", "question": "下列何者為「確定報價」之用語？", "options": {"A": "We offer subject to prior sale", "B": "We offer subject to our approval", "C": "We offer subject to change without notice", "D": "We offer subject to your reply reaching us by May 25, 2024"}, "answer": "D", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 35, "category": "貿易契約與報價", "question": "下列何者為貿易契約成立的必要過程？", "options": {"A": "詢價與報價", "B": "報價與還價", "C": "報價與接受", "D": "接受與寄送確認書"}, "answer": "C", "explanation": {"point": "判斷契約成立、報價條件、佣金、裝運與標誌用語。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易契約與報價」觀念排除選項。", "choices": {"A": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "B": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "C": "正確。判斷契約成立、報價條件、佣金、裝運與標誌用語。", "D": "錯誤。判斷契約成立、報價條件、佣金、裝運與標誌用語。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 36, "category": "信用狀與付款方式", "question": "有關信用狀的風險，下列敘述何者不正確？", "options": {"A": "押匯銀行的風險: 進口商倒閉或存心詐騙銀行", "B": "出口商的風險: 開狀銀行倒閉或其所在國家外匯短缺", "C": "開狀銀行的風險: 進口商無法贖單或與出口商聯手詐騙銀行", "D": "進口商的風險: 貨物有瑕疵，但出口商所提示單據完全符合信用狀規定致進口 商無法拒付"}, "answer": "A", "explanation": {"point": "理解信用狀當事人、日期、押匯、贖單與付款風險。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「信用狀與付款方式」觀念排除選項。", "choices": {"A": "正確。理解信用狀當事人、日期、押匯、贖單與付款風險。", "B": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "C": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "D": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 37, "category": "信用狀與付款方式", "question": "關於信用狀各項日期，下列敘述何者有誤？", "options": {"A": "最後裝運日不因颱風而順延", "B": "有效日期遇國定假日順延至次一銀行營業日", "C": "銀行審單時間為自收到單據當日起算最長五個銀行營業日", "D": "信用狀未規定單據提示期限時，則應於運送單據簽發日後21 曆日內提示，且 不得遲於信用狀有效期限"}, "answer": "C", "explanation": {"point": "理解信用狀當事人、日期、押匯、贖單與付款風險。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「信用狀與付款方式」觀念排除選項。", "choices": {"A": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "B": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "C": "正確。理解信用狀當事人、日期、押匯、贖單與付款風險。", "D": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 38, "category": "託收、匯付與票據", "question": "關於D/P 與D/A 付款方式，下列敘述何者正確？", "options": {"A": "D/P：進口商付款後即可取得單據；D/A:進口商承兌匯票後即可取得單據", "B": "D/P：出口商提示遠期匯票；D/A:出口商提示即期匯票", "C": "D/P：匯票付款人是進口商；D/A:匯票付款人是託收銀行", "D": "D/P：出口商須承擔進口商的信用風險；D/A:託收銀行須承擔進口商的信用風 險"}, "answer": "A", "explanation": {"point": "區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「託收、匯付與票據」觀念排除選項。", "choices": {"A": "正確。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "B": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "C": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "D": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 39, "category": "託收、匯付與票據", "question": "關於託收(collection)付款方式，下列敘述何者正確？", "options": {"A": "提示銀行必須審核單據內容無誤後始可辦理交單", "B": "由出口商直接委託處理託收之銀行，稱為collecting bank", "C": "\"30 days after date\"的匯票，應自商業發票日之次日起算付款到期日", "D": "以D/A 方式進口時，drawee 承兌遠期匯票後，即可領取貨運單據"}, "answer": "D", "explanation": {"point": "區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「託收、匯付與票據」觀念排除選項。", "choices": {"A": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "B": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "C": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "D": "正確。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 40, "category": "託收、匯付與票據", "question": "關於國際匯付(remittance)，下列敘述何者有誤？", "options": {"A": "現今匯款銀行大多透過SWIFT 通知國外付款銀行進行電匯(T/T)", "B": "遠期匯票之付款人自發票日起承擔該票據付款責任", "C": "本票(promissory note)之簽發人即為付款人", "D": "空白背書指不記名背書"}, "answer": "B", "explanation": {"point": "區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「託收、匯付與票據」觀念排除選項。", "choices": {"A": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "B": "正確。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "C": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "D": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 41, "category": "信用狀與付款方式", "question": "下列何種信用狀未對進口商提供融資？", "options": {"A": "買方遠期信用狀", "B": "賣方遠期信用狀", "C": "紅條款信用狀", "D": "延期付款信用狀"}, "answer": "C", "explanation": {"point": "理解信用狀當事人、日期、押匯、贖單與付款風險。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「信用狀與付款方式」觀念排除選項。", "choices": {"A": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "B": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "C": "正確。理解信用狀當事人、日期、押匯、贖單與付款風險。", "D": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 42, "category": "信用狀與付款方式", "question": "下列何者不可能要求以即期匯票作為支付工具？", "options": {"A": "直接信用狀", "B": "讓購信用狀", "C": "保兌信用狀", "D": "承兌信用狀"}, "answer": "D", "explanation": {"point": "理解信用狀當事人、日期、押匯、贖單與付款風險。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「信用狀與付款方式」觀念排除選項。", "choices": {"A": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "B": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "C": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "D": "正確。理解信用狀當事人、日期、押匯、贖單與付款風險。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 43, "category": "託收、匯付與票據", "question": "下列何者非出口商採用託收方式交易的適當理由？", "options": {"A": "市場競爭激烈", "B": "進口國購買力強大", "C": "貨物在國外市場轉賣容易", "D": "進口國習慣以託收方式交易"}, "answer": "B", "explanation": {"point": "區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「託收、匯付與票據」觀念排除選項。", "choices": {"A": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "B": "正確。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "C": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "D": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 44, "category": "託收、匯付與票據", "question": "關於託收，下列敘述何者有誤？", "options": {"A": "代收銀行直接受出口商委託辦理託收業務", "B": "代收銀行可為提示銀行", "C": "對出口商而言，通常託收銀行在本國，代收銀行在國外", "D": "相關銀行均不審核單據"}, "answer": "A", "explanation": {"point": "區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「託收、匯付與票據」觀念排除選項。", "choices": {"A": "正確。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "B": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "C": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "D": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 45, "category": "託收、匯付與票據", "question": "下列付款方式何者對出口商較有利？", "options": {"A": "CAD", "B": "COD", "C": "CWO", "D": "O/A"}, "answer": "C", "explanation": {"point": "區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「託收、匯付與票據」觀念排除選項。", "choices": {"A": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "B": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "C": "正確。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。", "D": "錯誤。區分 D/P、D/A、T/T、匯票、本票與託收銀行責任。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 46, "category": "海運、空運與複合運輸", "question": "下列何者係定期船運輸契約憑證？", "options": {"A": "S/O", "B": "B/L", "C": "D/O", "D": "M/R"}, "answer": "B", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 47, "category": "海運、空運與複合運輸", "question": "關於空運，下列敘述何者有誤？", "options": {"A": "適合運送價值高、體積小之高科技產品", "B": "適合運送具時效性流行商品", "C": "耗時較短，運費較高", "D": "以實際重量計算運費"}, "answer": "D", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 48, "category": "海運、空運與複合運輸", "question": "關於複合運輸單據，下列敘述何者正確？", "options": {"A": "涵蓋兩種以上的運輸方式", "B": "由兩個以上的運送人聯合簽發", "C": "貨運承攬人不得簽發複合運輸單據", "D": "簽發人對第二階段以後運輸過程的貨物毀損或滅失不必負責"}, "answer": "A", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 49, "category": "海運、空運與複合運輸", "question": "關於複合運送，下列敘述何者有誤？", "options": {"A": "為貨櫃運輸之趨勢", "B": "不適合使用於FOB、CFR 及CIF 貿易條件", "C": "整個運送過程之不同運送方式個別收取運費", "D": "定期航運可與鐵公路互相配合，達到戶對戶運輸"}, "answer": "C", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 50, "category": "海運、空運與複合運輸", "question": "關於海運提單(bill of lading)與海運貨單(sea waybill)，下列敘述何者有誤？", "options": {"A": "兩者皆物權單證(document of title)", "B": "信用狀上通常要求海運提單", "C": "兩者皆運送契約", "D": "兩者皆貨物收據"}, "answer": "A", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 51, "category": "海運、空運與複合運輸", "question": "關於空運提單(air waybill)，下列敘述何者正確？", "options": {"A": "須由航空公司簽發", "B": "為物權憑證，可背書轉讓", "C": "\"consignee\"欄位以記名式記載", "D": "正本多為一式三聯，若信用狀要求全套，則三聯須一併提示"}, "answer": "C", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 52, "category": "海運、空運與複合運輸", "question": "出口商向船公司申請電放(email release/cable release/telex release)貨物時，需向船 公司提供", "options": {"A": "切結書(L/I)", "B": "裝貨單(S/O)", "C": "銀行保證函(L/G)", "D": "小提單(D/O)"}, "answer": "A", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 53, "category": "海運、空運與複合運輸", "question": "關於HAWB，下列敘述何者有誤？", "options": {"A": "由航空貨運承攬業者簽發", "B": "是航空貨運承攬業者向航空公司辦理提貨的單據", "C": "中文稱為航空分提單", "D": "其格式與MAWB 類似"}, "answer": "B", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 54, "category": "海運、空運與複合運輸", "question": "關於複合運送，下列四個貨物移動點的正確順序為何？ ① port of loading ② port of discharge ③ place of receipt ④ place of delivery", "options": {"A": "①②③④", "B": "③④①②", "C": "④①②③", "D": "③①②④"}, "answer": "D", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 55, "category": "海運、空運與複合運輸", "question": "信用狀規定\"Full set of clean shipped on board Bills of Lading made out to our order...\"，則下列敘述何者正確？", "options": {"A": "銀行要求記名式提單", "B": "受益人需提示3/3 份提單", "C": "提單上須有\"clean\"字樣", "D": "\"our\"是指開狀銀行"}, "answer": "D", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 56, "category": "保險、共同海損與輸出保險", "question": "依據ICC(Air) 09.1.1 規定，空運貨物於目的機場完成卸貨後超過幾天，保險效力 終止？", "options": {"A": "30 日", "B": "60 日", "C": "90 日", "D": "120 日"}, "answer": "A", "explanation": {"point": "掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「保險、共同海損與輸出保險」觀念排除選項。", "choices": {"A": "正確。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "B": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "C": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "D": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 57, "category": "保險、共同海損與輸出保險", "question": "某船裝載A、B、C 三種貨物，自歐洲運往亞洲，A、B 貨物預付運費(freight prepaid)，C 貨物運費到付(freight collect)。運輸途中船舶因暴風雨而擱淺，船長 下令將A 貨物拋下海，使船舶浮起而順利將B、C 貨物安全運抵目的港。請問下 列何者應分擔共同海損: ① A 貨主 ② B 貨主 ③ C 貨主 ④船東 ⑤運送人", "options": {"A": "②③④", "B": "①②③④⑤", "C": "②③④⑤", "D": "①②③"}, "answer": "B", "explanation": {"point": "掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「保險、共同海損與輸出保險」觀念排除選項。", "choices": {"A": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "B": "正確。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "C": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "D": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 58, "category": "保險、共同海損與輸出保險", "question": "關於輸出保險，下列敘述何者正確？", "options": {"A": "既是政策性保險，也屬產物保險", "B": "不承保進口商因金融風暴倒閉導致出口商損失之貨款", "C": "以出口商為要保人與被保險人，保險標的物為輸出貨物", "D": "進口商違約不付款屬於其承保範圍，惟出口商需承擔部分風險"}, "answer": "D", "explanation": {"point": "掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「保險、共同海損與輸出保險」觀念排除選項。", "choices": {"A": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "B": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "C": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "D": "正確。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 59, "category": "保險、共同海損與輸出保險", "question": "以海運運輸，貨主投保ICC(A)或全險(All Risks)時，因以下哪些危險導致貨物滅失 或毀損，保險人不負賠償責任？ ①保險標的物正常損耗 ②載運船舶不適航 ③戰爭 ④在避難港卸貨 ⑤波浪 捲落", "options": {"A": "①②③④", "B": "②③⑤", "C": "①②③", "D": "①③④"}, "answer": "C", "explanation": {"point": "掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「保險、共同海損與輸出保險」觀念排除選項。", "choices": {"A": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "B": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "C": "正確。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "D": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 60, "category": "保險、共同海損與輸出保險", "question": "我國出口商投保「記帳方式(O/A)輸出綜合保險」時，下列何項不在承保範圍？", "options": {"A": "進口國政府變更法令，禁止外匯交易", "B": "進口商破產倒閉，無力付款", "C": "進口國發生戰爭致中止貨物進口", "D": "因商品品質糾紛進口商拒絕付款"}, "answer": "D", "explanation": {"point": "掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「保險、共同海損與輸出保險」觀念排除選項。", "choices": {"A": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "B": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "C": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "D": "正確。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 61, "category": "信用狀與付款方式", "question": "下列何者非銀行處理瑕疵押匯的方式？", "options": {"A": "向出口商要求保結書後接受押匯", "B": "要求修改信用狀後接受押匯", "C": "以託收方式辦理", "D": "取得進口商同意後接受押匯"}, "answer": "D", "explanation": {"point": "理解信用狀當事人、日期、押匯、贖單與付款風險。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「信用狀與付款方式」觀念排除選項。", "choices": {"A": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "B": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "C": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "D": "正確。理解信用狀當事人、日期、押匯、贖單與付款風險。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 62, "category": "進出口流程與報關", "question": "關於進口商向銀行所申請之「融資開狀」，下列敘述何者有誤？", "options": {"A": "至少須先繳信用狀金額10%的開狀保證金", "B": "在開狀銀行須有開狀額度", "C": "以FOB 條件交易時，進口商須先投保貨物保險", "D": "開狀時所繳開狀保證金金額大小可能與進口貨品性質有關"}, "answer": "A", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "正確。掌握進出口簽證、通關流程、報關與制度規定。", "B": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "C": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "D": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 63, "category": "進出口流程與報關", "question": "關於「副提單背書」，下列敘述何者正確？", "options": {"A": "副提單背書通常發生在遠洋運輸", "B": "銀行所背書的提單為正本(original)而不是副本(copy)", "C": "為配合副提單背書，信用狀應要求受益人提示全套提單", "D": "為配合副提單背書，應以信用狀開狀申請人為提單之受貨人"}, "answer": "B", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "B": "正確。掌握進出口簽證、通關流程、報關與制度規定。", "C": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "D": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 64, "category": "進出口流程與報關", "question": "關於「信用狀項下託收｣，下列敘述何者正確？", "options": {"A": "屬信用狀交易，銀行依據「信用狀統一慣例｣處理", "B": "屬出口託收交易，銀行依據「託收統一規則｣處理", "C": "部分款項以信用狀方式處理，部分款項以託收方式處理", "D": "信用狀受益人未有出口押匯額度時，不可採此方式辦理"}, "answer": "A", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "正確。掌握進出口簽證、通關流程、報關與制度規定。", "B": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "C": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "D": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 65, "category": "進出口流程與報關", "question": "「全額結匯開狀｣係指", "options": {"A": "信用狀金額與買賣契約金額相同", "B": "申請人於申請開狀時即繳清信用狀全部金額", "C": "申請人未繳開狀保證金，於贖單時方繳清信用狀全部金額", "D": "申請人開狀時所繳金額已含開狀費用與銀行融資利息"}, "answer": "B", "explanation": {"point": "掌握進出口簽證、通關流程、報關與制度規定。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「進出口流程與報關」觀念排除選項。", "choices": {"A": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "B": "正確。掌握進出口簽證、通關流程、報關與制度規定。", "C": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。", "D": "錯誤。掌握進出口簽證、通關流程、報關與制度規定。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 66, "category": "信用狀與付款方式", "question": "出口商將信用狀轉讓第三地工廠，由其逕將貨物運交進口商，屆時若貨物質量不 符，進口商應向下列何者索賠？", "options": {"A": "海關", "B": "開狀銀行", "C": "出口商", "D": "第三地工廠"}, "answer": "C", "explanation": {"point": "理解信用狀當事人、日期、押匯、贖單與付款風險。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「信用狀與付款方式」觀念排除選項。", "choices": {"A": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "B": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。", "C": "正確。理解信用狀當事人、日期、押匯、贖單與付款風險。", "D": "錯誤。理解信用狀當事人、日期、押匯、贖單與付款風險。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 67, "category": "海運、空運與複合運輸", "question": "下列何種情況下，貨主可向運送人索賠？", "options": {"A": "樟腦油於運送途中揮發", "B": "貨物於運輸途中遺失", "C": "碼頭工人暴動砸毀貨物", "D": "包裝不當導致貨物於運送途中壓毀"}, "answer": "B", "explanation": {"point": "理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「海運、空運與複合運輸」觀念排除選項。", "choices": {"A": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "B": "正確。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "C": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。", "D": "錯誤。理解提單、海運貨單、空運單、複合運送與運費計算基礎。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 68, "category": "貿易糾紛與索賠", "question": "關於仲裁，下列敘述何者有誤？", "options": {"A": "其裁決一次即定案", "B": "其裁決具法律效力", "C": "其進行須得當事人同意", "D": "其仲裁人由仲裁機構指定"}, "answer": "D", "explanation": {"point": "理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易糾紛與索賠」觀念排除選項。", "choices": {"A": "錯誤。理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "B": "錯誤。理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "C": "錯誤。理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "D": "正確。理解仲裁、索賠、證據保全與貿易糾紛處理原則。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 69, "category": "保險、共同海損與輸出保險", "question": "下列何者非被保險人應向保險公司提出的索賠文件？", "options": {"A": "提單", "B": "產地證明書", "C": "商業發票", "D": "公證報告"}, "answer": "B", "explanation": {"point": "掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「保險、共同海損與輸出保險」觀念排除選項。", "choices": {"A": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "B": "正確。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "C": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。", "D": "錯誤。掌握貨物保險範圍、共同海損、輸出保險與索賠文件。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 70, "category": "貿易糾紛與索賠", "question": "關於貿易糾紛處理方式，下列敘述何者有誤？", "options": {"A": "應以損失極小化為目標，切忌意氣用事", "B": "無須立即處理，以拖待變", "C": "宜充分保留證據，以利後續談判", "D": "可借助或聘請專家，以獲取有利結果"}, "answer": "B", "explanation": {"point": "理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易糾紛與索賠」觀念排除選項。", "choices": {"A": "錯誤。理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "B": "正確。理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "C": "錯誤。理解仲裁、索賠、證據保全與貿易糾紛處理原則。", "D": "錯誤。理解仲裁、索賠、證據保全與貿易糾紛處理原則。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 71, "category": "貿易計算題", "question": "假設: (1)某項貨品之FOB 價格為USD122.40/PC (2)包裝方式為2 PCS/CTN/16 KGS/4➢ (3)船公司對Keelung 至Hamburg 併櫃貨之運費報價為： USD100/TON;USD106/CBM (4)保險費率為0.5% (5)付款條件為九十天期之賣方遠期信用狀(Seller➢s Usance L/C 90 days after sight) (6)出口商往來銀行之美元墊款利率為6% p.a.; 計息期間係以遠期信用狀天數外加 12 天 試問CIF Hamburg 的單價應為多少？", "options": {"A": "USD131.30", "B": "USD129.08", "C": "USD128.40", "D": "USD124.00"}, "answer": "A", "explanation": {"point": "依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "main": "本題屬計算題，應先整理已知條件，再依公式逐步計算；不要直接用直覺比較選項。", "choices": {"A": "正確。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "B": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "C": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "D": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。"}, "tip": "計算題先列公式，最後再對照選項。", "steps": "➢ 每單位海運費： 每箱(2 PCS)之運費：USD100÷1,000×16=USD1.60(以重量計算) USD106÷35.315×4=USD12(以體積計算；1CBM=35.315➢) 每PC 之單位運費：以孰高為準，USD12÷2=USD6 ➢ 每單位運費在內(CFR)價： USD122.4＋USD6(每單位運費)=USD128.4(CFR 價) ➢ 每單位保險費： I =CIF×110%×0.5% =(CFR+I) ×0.55% =( USD128.4+I) ×0.55% =USD128.4 ×0.55%÷(1－0.55%) =USD0.71 ➢ 運保費在內價(CIF)： USD128.4(CFR 價)＋USD0.71(每單位保險費)＝USD129.11(CIF 價) ➢ 使用\"90 days after sight\"之賣方遠期信用狀辦理出口押匯銀行所收支貼現息， \"after sight\"係以開狀銀行收到單據後起算； USD129.11×6%×(90＋12)÷360＝USD2.19 ➢ 以\"90 days after sight\"之賣方遠期信用狀付款之CIF 報價 USD129.11＋USD2.19=USD131.30"}}, {"id": 72, "category": "貿易計算題", "question": "高登公司擬自日本進口12 組機器，共有三家廠商參與報價如下：A 廠每 組報USD1,256 FOB Yokohama，B 廠每組報USD1,385 CFR Keelung，C 廠 每組報USD1,485 CIF Keelung。經查從日本橫濱至基隆總運費為 USD1,320，保險費率為1%，按CIF 金額的110%投保，目前機器之進口關 稅率為20％。高登公司選擇自最便宜廠商進口時須繳多少進口關稅？ (匯率USD1＝NTD29.50)", "options": {"A": "NTD8,149", "B": "NTD8,762", "C": "NTD97,788", "D": "NTD105,138"}, "answer": "C", "explanation": {"point": "依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "main": "本題屬計算題，應先整理已知條件，再依公式逐步計算；不要直接用直覺比較選項。", "choices": {"A": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "B": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "C": "正確。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "D": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。"}, "tip": "計算題先列公式，最後再對照選項。", "steps": "日本橫濱至基隆每組運費：USD1,320÷12=USD110/SET A 廠價格換算成CIF 價：[USD1,256+USD110]÷(1－1.1×1%)=USD1,381.19/SET B 廠價格換算成CIF 價：USD1,385÷ (1－1.1×1%)=USD1,400.40/SET C 廠CIF 價：USD1,485/SET ∴ A 廠報價最便宜 應繳進口關稅：USD1,381.19×12×20％×29.5＝NTD97,788"}}, {"id": 73, "category": "貿易計算題", "question": "某貨品以利潤率10%向客戶報價USD50.00/set CIF TOKYO，若客戶還價為 USD52.00/set CIFC5 TOKYO，則其利潤率降為多少？", "options": {"A": "9.5%", "B": "7.0%", "C": "8.5%", "D": "8.9%"}, "answer": "D", "explanation": {"point": "依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "main": "本題屬計算題，應先整理已知條件，再依公式逐步計算；不要直接用直覺比較選項。", "choices": {"A": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "B": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "C": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "D": "正確。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。"}, "tip": "計算題先列公式，最後再對照選項。", "steps": "從原報價看 CIF selling price =CIF cost + profit 50=CIF cost + 50×10% CIF cost =45 從還價看 CIFC5 selling price =CIF selling price÷(1－5%)=52 故CIF net 的selling price =49.4 new profit =49.4－45=4.4 新利潤率= 4.4÷49.4= 8.9%"}}, {"id": 74, "category": "貿易計算題", "question": "某廠商出口貨物一批 (1)共200 sets，每set 裝一箱，每箱體積1’6” x 3’ x 1’8”，每箱毛重20 KGS (2)海運費：LCL : 運費USD160/CBM/TON，併櫃費 TWD300/CBM/TON FCL: 運費USD3,200/20’櫃，USD5,500/40’櫃，貨櫃處理費： TWD5,000/20’櫃，TWD7,500/40’櫃 (20’櫃至多約可裝26 CBM， 承重21 M/T ; 40’櫃至多約可裝54 CBM，承重26 M/T) (3)匯率：USD1=TWD30 請問該出口商採何種託運方式較為有利？海運費共多少？", "options": {"A": "採LCL 方式託運; USD6,796", "B": "採LCL 方式託運; USD7,221", "C": "採FCL 方式託運; USD5,500", "D": "採FCL 方式託運; USD5,750"}, "answer": "D", "explanation": {"point": "依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "main": "本題屬計算題，應先整理已知條件，再依公式逐步計算；不要直接用直覺比較選項。", "choices": {"A": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "B": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "C": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "D": "正確。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。"}, "tip": "計算題先列公式，最後再對照選項。", "steps": "貨物體積=1’6” x 3’ x 1’8”x 200＝18”x 36”x 20”x 200 =2,592,000 in3=42.475 CBM 貨物重量=20 KGS x200=4 M/T 以LCL 裝運：42.475 > 4  取42.475 計費， 運費＝USD160 x 42.475=USD6,796 併櫃費＝TWD300 x 42.475=TWD12,742.5÷TWD30=USD424.75 合計USD6,796+ USD424.75=USD7,220.75 以FCL 裝運：可裝一只40’貨櫃，運費＝USD5,500 +(TWD7,500÷TWD30)= USD5,750 USD5,750 < USD7,220.75 以FCL 裝運較為有利"}}, {"id": 75, "category": "貿易計算題", "question": "某公司空運出口貨物一批，相關資料如下: (1)共60 SETS，包裝方式為每6 SETS 裝1 箱 (2)每箱毛重為25 公斤，體積為45 CM × 53 CM × 64 CM (3)航空公司所報每公斤運費費率如下: 每批最低收費 小於45 公斤 大於等於 45 公斤 大於等於 100 公斤 大於等於 300 公斤 TWD2,200 TWD450 TWD400 TWD306 TWD250 (4)體積重以6,000 CM3 換算為1 公斤 若不計其他費用，則該批貨物應付多少空運費？", "options": {"A": "TWD63,750", "B": "TWD75,000", "C": "TWD77,846", "D": "TWD77,877"}, "answer": "B", "explanation": {"point": "依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "main": "本題屬計算題，應先整理已知條件，再依公式逐步計算；不要直接用直覺比較選項。", "choices": {"A": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "B": "正確。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "C": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。", "D": "錯誤。依題目條件逐步計算價格、運費、保險費、關稅或利潤率。"}, "tip": "計算題先列公式，最後再對照選項。", "steps": "貨物箱數: 60 ÷ 6 = 10 箱 體積重量：(45CM×53CM×64CM) ÷6000 CM3 x 10=254.4 KG ➔254.5 KG 實際毛重：25 x 10 =250KG 254.5 KG >250 KG ➔取254.5 KG (以體積重量作為計費重量) 原級距重量運費：TWD306 x 254.5 KG = TWD77,877 較高級距最低重量運費：TWD300 x 250 =TWD75,000 取較高級距最低重量計算運費：TWD75,000，"}}, {"id": 76, "category": "國際經貿時事", "question": "關於歐盟的「碳邊境調整機制」(CBAM)，下列敘述何者有誤？", "options": {"A": "CBAM 是為了防範碳洩漏，有效降低全球碳排", "B": "CBAM 已於2023 年10 月開始試行，預計2026 年1 月正式實施", "C": "自2023 年10 月起，我國所有輸歐盟的碳排產業都受到管制", "D": "依CBAM 規定，進口產品碳排量之申報，應由歐盟進口商負責"}, "answer": "C", "explanation": {"point": "掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「國際經貿時事」觀念排除選項。", "choices": {"A": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "B": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "C": "正確。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "D": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 77, "category": "國際經貿時事", "question": "受COVID-19 疫情衝擊，許多跨國企業正加速重組供應鏈。關於新型態供應鏈的 特色，下列何者並未獲得普遍認同？", "options": {"A": "永續的(sustainable)", "B": "包容的(inclusive)", "C": "脫鈎(decoupling)", "D": "去風險(de-risking)"}, "answer": "C", "explanation": {"point": "掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「國際經貿時事」觀念排除選項。", "choices": {"A": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "B": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "C": "正確。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "D": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 78, "category": "國際經貿時事", "question": "關於2023 年6 月簽署的「台美21 世紀貿易倡議」，下列敘述何者有誤？", "options": {"A": "初期協議內容不涉及關稅減讓", "B": "初期協議內容不涉及服務業規章", "C": "可促進我國經貿規範與國際接軌", "D": "有助於我國獲准加入CPTPP"}, "answer": "B", "explanation": {"point": "掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「國際經貿時事」觀念排除選項。", "choices": {"A": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "B": "正確。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "C": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "D": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 79, "category": "國際經貿時事", "question": "關於2023 年10 月爆發「紅海恐攻危機」的後續影響，下列敘述何者有誤？", "options": {"A": "多家航商避開紅海改道經好望角", "B": "行經蘇伊士運河的貿易受到衝擊", "C": "影響貿易商運輸成本和交貨時程", "D": "消費者不受到此國際事件影響"}, "answer": "D", "explanation": {"point": "掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「國際經貿時事」觀念排除選項。", "choices": {"A": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "B": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "C": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "D": "正確。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 80, "category": "國際經貿時事", "question": "關於國際經貿組織或協定，下列敘述何者有誤？", "options": {"A": "我國為WTO 會員國", "B": "我國非OECD 會員國，故未參加其委員會", "C": "我國已正式申請加入CPTPP", "D": "我國為APEC 的會員國"}, "answer": "B", "explanation": {"point": "掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「國際經貿時事」觀念排除選項。", "choices": {"A": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "B": "正確。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "C": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。", "D": "錯誤。掌握近年國際經貿政策、供應鏈、CBAM 與區域經貿議題。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 81, "category": "貿易英文", "question": "Attached is a ______ for the sample charge we are to collect from you.", "options": {"A": "Debit Note", "B": "Cover Note", "C": "Credit Note", "D": "Promissory Note"}, "answer": "A", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "正確。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "C": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 82, "category": "貿易英文", "question": "Every 6 sets of this item are ______ in a carton. Please increase your order quantity to 1,002 sets to make ______ cartons.", "options": {"A": "packed ; whole", "B": "packing ; full", "C": "packed ; full", "D": "packing ; whole"}, "answer": "C", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "C": "正確。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 83, "category": "貿易英文", "question": "This is a ____________ , so please proceed with ______ as soon as you can.", "options": {"A": "format order ; producing", "B": "firmed order ; products", "C": "firming order ; produce", "D": "firm order ; production"}, "answer": "D", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "C": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "D": "正確。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 84, "category": "貿易英文", "question": "The damaged goods have been kept aside in case you need them to support a claim on your suppliers for ______.", "options": {"A": "coverage", "B": "collection", "C": "compensation", "D": "commission"}, "answer": "C", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "C": "正確。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 85, "category": "貿易英文", "question": "Please note that this quotation is ______ to acceptance within 30 days.", "options": {"A": "due", "B": "subject", "C": "available", "D": "flexible"}, "answer": "B", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "正確。判斷貿易英文固定搭配、商務語境與句意。", "C": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 86, "category": "貿易英文", "question": "Due to ______ raw material costs, we find it necessary to ______ our prices.", "options": {"A": "risen…..raise up", "B": "raising…. increase (C ) increasing…..rise", "D": "rising…..raise"}, "answer": "D", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 D。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "D": "正確。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 87, "category": "貿易英文", "question": "If the invoice is in order, we will expect to receive your remittance in full ______without further delay.", "options": {"A": "settlement", "B": "capacity", "C": "account", "D": "debt"}, "answer": "A", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 A。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "正確。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "C": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 88, "category": "貿易英文", "question": "If the quality of the garments ______ that of the sample, we reserve the right to return them.", "options": {"A": "inferior to", "B": "falls short", "C": "does not match", "D": "does not align"}, "answer": "C", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "C": "正確。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 89, "category": "貿易英文", "question": "It is recommended that you place your order soon as ______.", "options": {"A": "our stock price is diving", "B": "our prices are set to decrease shortly", "C": "our stock is running low", "D": "we are replenishing our stock."}, "answer": "C", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 C。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "C": "正確。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 90, "category": "貿易英文", "question": "The price we quote is based on FOB Yokohama terms and remains ______ until December 31, 2024.", "options": {"A": "effected", "B": "valid", "C": "due", "D": "efficient"}, "answer": "B", "explanation": {"point": "判斷貿易英文固定搭配、商務語境與句意。", "main": "本題正確答案為 B。作答時先確認題幹問的是「正確」、「有誤」或「較不適當」，再依本題所屬的「貿易英文」觀念排除選項。", "choices": {"A": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "B": "正確。判斷貿易英文固定搭配、商務語境與句意。", "C": "錯誤。判斷貿易英文固定搭配、商務語境與句意。", "D": "錯誤。判斷貿易英文固定搭配、商務語境與句意。"}, "tip": "貿易英文重在固定搭配與商務語境。", "steps": ""}}, {"id": 91, "category": "信用狀與單據判讀", "question": "本信用狀通知銀行為", "options": {"A": "ANY BANK", "B": "UNITED COMMERCIAL BANK LTD.", "C": "UNITED COMMERCIAL BANK LTD. PRINCIPAL BRANCH", "D": "MEGA INTERNATIONAL COMMERCIAL BANK NORTH-TAICHUNG BRANCH"}, "answer": "D", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 92, "category": "信用狀與單據判讀", "question": "關於本信用狀押匯文件上所應顯示之簽發人，下列何者正確？", "options": {"A": "匯票: MEGA INTERNATIONAL COMMERCIAL BANK", "B": "包裝單: RICH TRADING COMPANY", "C": "提單: WHA LINES LTD.", "D": "發票: BRIGHT LIMITED"}, "answer": "C", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 93, "category": "信用狀與單據判讀", "question": "本信用狀為", "options": {"A": "不可轉讓、無保兌信用狀", "B": "可轉讓、讓購信用狀", "C": "不可撤銷、延期付款信用狀", "D": "可撤銷、保兌信用狀"}, "answer": "B", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 94, "category": "信用狀與單據判讀", "question": "本信用狀所要求提示之匯票，其30 天到期日的起算日期為", "options": {"A": "2023 年7 月10 日", "B": "2023 年7 月11 日", "C": "2023 年7 月12 日", "D": "2023 年7 月13 日"}, "answer": "D", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 95, "category": "信用狀與單據判讀", "question": "依後附信用狀及單據內容，關於保險單據，下列敘述何者有誤？", "options": {"A": "最低保險金額為USD57,600.00", "B": "保險單日期不得遲於2023 年7 月11 日", "C": "保險種類為ICC (A)", "D": "理賠地點為BANGLADESH"}, "answer": "B", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 96, "category": "信用狀與單據判讀", "question": "下列何者為所附匯票空格(1)的正確記載內容？", "options": {"A": "BRIGHT LIMITED", "B": "RICH TRADING COMPANY", "C": "UNITED COMMERCIAL BANK LTD PRINCIPAL BRANCH", "D": "MEGA INTERNATIONAL COMMERCIAL BANK NORTH-TAICHUNG BRANCH"}, "answer": "C", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 97, "category": "信用狀與單據判讀", "question": "依據所附發票，下列記載內容何者正確？", "options": {"A": "空格(2): 60 SETS OF ACTUATOR WITH MOTOR", "B": "空格(3): RICH TRADING COMPANY", "C": "空格(4): ARGOLIKOS", "D": "空格(5): CIF CHATTOGRAM, BANGLADESH"}, "answer": "A", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 98, "category": "信用狀與單據判讀", "question": "下列何者並非所附發票必須記載號碼？", "options": {"A": "L/C NO. UCB23123", "B": "B/L NO. Y7231583", "C": "P/I NO. R-231856", "D": "H.S. CODE 8501.10.90"}, "answer": "B", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 99, "category": "信用狀與單據判讀", "question": "下列何者為所附提單空格(6)應記載的公司名稱？", "options": {"A": "BRIGHT LIMITED", "B": "RICH TRADING COMPANY", "C": "STRONG CO., LTD.", "D": "WHA LINES LTD."}, "answer": "C", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}, {"id": 100, "category": "信用狀與單據判讀", "question": "若貨物安排於目的港以整櫃提貨，則所附提單空格(7)應勾選", "options": {"A": "□ CFS-CFS", "B": "□ CFS-CY", "C": "□ CY-CFS", "D": "□ CY-CY"}, "answer": "D", "explanation": {"point": "依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "main": "本題須對照信用狀與後附單據欄位。先分清 Applicant、Beneficiary、Issuing Bank、Advising Bank、Drawee、Shipper、Carrier，再判斷答案。", "choices": {"A": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "B": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "C": "錯誤。依信用狀欄位與匯票、發票、提單內容判斷正確記載。", "D": "正確。依信用狀欄位與匯票、發票、提單內容判斷正確記載。"}, "tip": "先看題幹關鍵字，再看責任、日期、金額或單據欄位。", "steps": ""}}];
+
+const lcSummary = {"信用狀基本資料": ["Form of Doc. Credit：IRREVOCABLE", "L/C Number：UCB23123", "Date of Issue：2023-06-16", "Applicant：BRIGHT LIMITED", "Beneficiary：RICH TRADING COMPANY", "Amount：USD48,000.00", "Available with/by：ADVISING BANK BY NEGOTIATION", "Drafts At：30 DAYS FROM DATE", "Drawee：ISSUING BANK", "Port of Loading：ANY PORT OF TAIWAN", "Port of Discharge：CHATTOGRAM, BANGLADESH", "Latest Date of Shipment：2023-07-14", "Goods：60 SETS OF ACTUATOR WITH MOTOR；H.S. CODE 8501.10.90；P/I NO. R-231856；CIF CHATTOGRAM, BANGLADESH"], "Documents Required": ["Signed commercial invoice in triplicate，須證明台灣產地", "Clean on board B/L，made out to order of issuing bank，notify applicant，freight prepaid，STRONG CO., LTD. as shipper", "Insurance policy for 120% invoice value，ICC(A)，claims payable in Bangladesh", "Neutral packing list in duplicate", "Email shipping advice copy"], "Additional Conditions": ["Commercial invoice should bear P/I number and H.S. code", "All documents should bear L/C number and date", "This credit is transferable through the advising bank"], "單據摘要": ["Bill of Exchange：Draft No. RT-123；Taiwan July 12, 2023；USD48,000", "Commercial Invoice：No. RT-123；Date July 12, 2023", "B/L：WHA LINES LTD.；B/L No. Y7231583；Port of Loading Taichung；Port of Discharge Chattogram；Vessel ARGOLIKOS；Shipped on Board Date July 10, 2023"]};
+
+// ─── 章節定義 ───
+const SECTIONS = [
+  { ico:"📦", title:"Q1–20 貿易基礎：機構、Incoterms、契約用語",
+    desc:"跨境電商與支援機構、Incoterms 2020 交貨條件、進出口流程與通關、貿易契約與報價基礎", start:1, end:20 },
+  { ico:"📋", title:"Q21–40 Incoterms 進階、契約報價、信用狀基礎、託收匯付",
+    desc:"交貨條件深入、貿易契約用語、信用狀風險與當事人、D/P、D/A、T/T 與票據基礎", start:21, end:40 },
+  { ico:"🏦", title:"Q41–60 信用狀進階、海空運輸、貨物保險",
+    desc:"信用狀類型與適用、海運/空運/複合運輸文件、貨物保險、共同海損、輸出保險", start:41, end:60 },
+  { ico:"💱", title:"Q61–80 押匯通關、糾紛索賠、貿易計算、國際時事",
+    desc:"瑕疵押匯/開狀融資/副提單背書、貿易糾紛與仲裁、CIF/CFR/運費計算、CBAM 與供應鏈時事", start:61, end:80 },
+  { ico:"🔤", title:"Q81–100 商業英文與信用狀單據綜合判讀",
+    desc:"貿易英文詞彙與固定搭配（Q81–90）、依附件信用狀與單據回答的綜合題（Q91–100）", start:81, end:100 }
+];
+
+// ─── 狀態管理 (沿用原 LS_KEY，舊版作答進度可直接讀入) ───
+const LS_KEY = 'itce19_exam_state_v1';
+let state;
+try {
+  state = JSON.parse(localStorage.getItem(LS_KEY) || '{"answers":{},"wrong":[],"fav":[]}');
+} catch(e) {
+  state = {answers:{},wrong:[],fav:[]};
+}
+if (!state.answers || typeof state.answers !== 'object') state.answers = {};
+if (!Array.isArray(state.wrong)) state.wrong = [];
+if (!Array.isArray(state.fav)) state.fav = [];
+
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch(e) { console.warn('儲存失敗：', e); }
+}
+
+function escapeHtml(s) {
+  return String(s||'').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+function qById(id) {
+  return questions.find(x => x.id === id);
+}
+
+// ─── 渲染主流程 ───
+function build() {
+  const main = document.getElementById('main');
+  let html = '';
+
+  SECTIONS.forEach((sec, sIdx) => {
+    html += `<div class="sec-page${sIdx === 0 ? ' on' : ''}" id="sec${sIdx}">`;
+    html += `<div class="sec-head"><div class="ico">${sec.ico}</div><div><h2>${escapeHtml(sec.title)}</h2><p>${escapeHtml(sec.desc)}</p></div></div>`;
+
+    // 信用狀資料區 — Q91–100 屬於 Q81–100 章節
+    if (sIdx === 4) {
+      html += renderLCPanel();
+    }
+
+    for (let id = sec.start; id <= sec.end; id++) {
+      const q = qById(id);
+      if (!q) continue;
+      html += renderQCard(q);
+    }
+    html += '</div>';
+  });
+
+  main.innerHTML = html;
+
+  // 重新套用已作答狀態
+  Object.entries(state.answers).forEach(([idStr, a]) => {
+    const id = parseInt(idStr, 10);
+    if (a && a.selected) applyAnswerState(id, a.selected, a.correct);
+  });
+}
+
+function renderQCard(q) {
+  const keys = Object.keys(q.options);
+  let html = `<div class="qcard" id="c${q.id}">`;
+  html += `<div class="qhdr"><div class="qnum">${q.id}</div><div class="q-body"><div class="qcat">${escapeHtml(q.category)}</div><div class="qtxt">${escapeHtml(q.question).replace(/\n/g,'<br>')}</div></div></div>`;
+  html += `<div class="qopts">`;
+  keys.forEach(k => {
+    html += `<button class="opt-btn" data-q="${q.id}" data-k="${k}" onclick="answer(${q.id},'${k}')"><span class="k">${k}</span><span class="opt-text">${escapeHtml(q.options[k])}</span></button>`;
+  });
+  html += `</div>`;
+  html += `<div class="ans-box" id="a${q.id}"><div class="verdict"></div><div class="explain"></div></div>`;
+  html += `</div>`;
+  return html;
+}
+
+function renderExplain(q) {
+  const ex = q.explanation || {};
+  let html = `<div class="elbl">📚 詳細解說</div>`;
+
+  if (ex.point) {
+    html += `<div class="ebox"><div class="ebox-lbl">本題考點</div><p>${escapeHtml(ex.point)}</p></div>`;
+  }
+  if (ex.main) {
+    html += `<div class="ebox"><div class="ebox-lbl">解析</div><p>${escapeHtml(ex.main)}</p></div>`;
+  }
+  if (ex.choices && typeof ex.choices === 'object') {
+    const keys = Object.keys(ex.choices);
+    if (keys.length > 0) {
+      html += `<div class="ebox"><div class="ebox-lbl">選項判斷</div><div class="choice-list">`;
+      keys.forEach(k => {
+        const isAns = k === q.answer;
+        html += `<div class="choice-item${isAns ? ' right' : ''}"><span class="choice-k">${k}</span><span>${escapeHtml(ex.choices[k])}</span></div>`;
+      });
+      html += `</div></div>`;
+    }
+  }
+  if (ex.steps && ex.steps.trim()) {
+    html += `<div class="ebox"><div class="ebox-lbl">逐步計算 / 題本解法</div><div class="formula">${escapeHtml(ex.steps)}</div></div>`;
+  }
+  if (ex.tip) {
+    html += `<div class="ebox"><div class="ebox-lbl">記憶提醒</div><p>${escapeHtml(ex.tip)}</p></div>`;
+  }
+  return html;
+}
+
+function renderLCPanel() {
+  let html = `<div class="lc-wrap"><div class="lc-hdr" onclick="toggleLC(this)"><span class="lc-icon">📄</span><h3>附件信用狀及單據資料（Q91–Q100 對照參考）</h3><span class="lc-arr">▼</span></div>`;
+  html += `<div class="lc-body"><div class="lc-tbl">`;
+  Object.entries(lcSummary).forEach(([secName, items]) => {
+    html += `<span class="ltitle">【${escapeHtml(secName)}】</span>`;
+    items.forEach(item => {
+      const colonIdx = item.indexOf('：');
+      if (colonIdx > 0 && colonIdx < 25) {
+        const k = item.substring(0, colonIdx);
+        const v = item.substring(colonIdx + 1);
+        html += `<span class="lf">${escapeHtml(k)}</span><span class="lv">${escapeHtml(v)}</span>`;
+      } else {
+        html += `<span class="lv" style="grid-column:1/-1">${escapeHtml(item)}</span>`;
+      }
+    });
+    html += `<div class="lsep"></div>`;
+  });
+  html += `</div></div></div>`;
+  return html;
+}
+
+// ─── 互動 ───
+function answer(id, sel) {
+  if (state.answers[id]) return; // 已作答則不再變更
+  const q = qById(id);
+  if (!q) return;
+  const ok = sel === q.answer;
+  state.answers[id] = { selected: sel, correct: ok };
+  if (!ok && !state.wrong.includes(id)) state.wrong.push(id);
+  if (ok) state.wrong = state.wrong.filter(x => x !== id);
+  save();
+  applyAnswerState(id, sel, ok);
+  updateProgress();
+  setTimeout(() => {
+    const ab = document.getElementById('a' + id);
+    if (ab) ab.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }, 140);
+}
+
+function applyAnswerState(id, sel, ok) {
+  const q = qById(id);
+  if (!q) return;
+  const card = document.getElementById('c' + id);
+  if (!card) return;
+  card.classList.add(ok ? 'ok' : 'ng');
+
+  card.querySelectorAll('.opt-btn').forEach(b => {
+    const k = b.dataset.k;
+    b.disabled = true;
+    if (k === sel && ok) b.classList.add('sel-ok');
+    else if (k === sel && !ok) b.classList.add('sel-ng');
+    if (k === q.answer && !ok) b.classList.add('show-ok');
+  });
+
+  const ab = document.getElementById('a' + id);
+  ab.classList.add('on');
+  const vd = ab.querySelector('.verdict');
+  vd.className = 'verdict ' + (ok ? 'ok' : 'ng');
+  vd.innerHTML = ok
+    ? `<span class="vd-ico">✅</span><span>答對了！正確答案是 <strong>(${q.answer})</strong></span>`
+    : `<span class="vd-ico">❌</span><span>答錯了，正確答案是 <strong>(${q.answer})</strong>，你選的是 <strong>(${escapeHtml(sel)})</strong></span>`;
+  ab.querySelector('.explain').innerHTML = renderExplain(q);
+}
+
+function updateProgress() {
+  const ids = Object.keys(state.answers);
+  const done = ids.length;
+  const correct = Object.values(state.answers).filter(a => a && a.correct).length;
+  document.getElementById('pt').textContent = done + ' / 100';
+  document.getElementById('pb').style.width = done + '%';
+  const accEl = document.getElementById('pAcc');
+  accEl.textContent = done > 0 ? '· 正確率 ' + Math.round(correct/done*100) + '%' : '';
+
+  SECTIONS.forEach((sec, idx) => {
+    let secDone = 0, secCorrect = 0;
+    for (let id = sec.start; id <= sec.end; id++) {
+      const a = state.answers[id];
+      if (a) {
+        secDone++;
+        if (a.correct) secCorrect++;
+      }
+    }
+    const el = document.getElementById('s' + idx);
+    if (el) el.textContent = secDone === 0 ? '0/20' : secCorrect + '/' + secDone;
+  });
+}
+
+function goSec(idx, btn) {
+  document.querySelectorAll('.sec-page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  document.getElementById('sec' + idx).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleLC(hdr) {
+  hdr.classList.toggle('on');
+  const arr = hdr.querySelector('.lc-arr');
+  arr.textContent = hdr.classList.contains('on') ? '▲' : '▼';
+  hdr.nextElementSibling.classList.toggle('on');
+}
+
+function resetAll() {
+  if (!confirm('確定要清除所有作答紀錄嗎？此操作無法復原。')) return;
+  state = { answers: {}, wrong: [], fav: [] };
+  save();
+  location.reload();
+}
+
+// ─── 啟動 ───
+build();
+updateProgress();
+</script>
+</body>
+</html>
